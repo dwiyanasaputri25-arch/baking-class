@@ -417,7 +417,7 @@ function PaymentSettingsPanel({ settings, onSave, busy }) {
       </div>
       <form className="mt-6 grid gap-4 rounded-2xl bg-cream p-5 md:grid-cols-2" onSubmit={onSave}>
         <Field label="Nama bank"><input name="bank_name" defaultValue={settings?.bank_name || ''} required minLength={2} maxLength={100} placeholder="Contoh: Bank ..." /></Field>
-        <Field label="Nama pemilik rekening"><input name="account_name" defaultValue={settings?.account_name || ''} required minLength={2} maxLength={100} /></Field>
+        <Field label="Nama resmi rekening studio"><input name="account_name" defaultValue={settings?.account_name || ''} required minLength={2} maxLength={100} /></Field>
         <Field label="Nomor rekening"><input name="account_number" defaultValue={settings?.account_number || ''} required minLength={4} maxLength={40} inputMode="numeric" /></Field>
         <Field label="Petunjuk transfer tambahan (opsional)"><input name="instructions" defaultValue={settings?.instructions || ''} maxLength={1000} placeholder="Cantumkan kode pesanan pada berita transfer, dll." /></Field>
         <div className="flex items-center justify-between gap-4 md:col-span-2">

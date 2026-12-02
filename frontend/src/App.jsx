@@ -19,7 +19,10 @@ export default function App() {
   useEffect(() => {
     if (!getToken()) return;
     api('/auth/me')
-      .then((result) => setUser(result.user))
+      .then((result) => {
+        setUser(result.user);
+        if (result.user.role === 'admin') setPage('admin');
+      })
       .catch(() => { saveToken(null); setUser(null); })
       .finally(() => setCheckingSession(false));
   }, []);
@@ -43,7 +46,7 @@ export default function App() {
       setAuthDestination(nextPage);
       return setPage('auth');
     }
-    if (nextPage === 'auth') setAuthDestination(null);
+    if (nextPage === 'auth' || nextPage === 'admin-auth') setAuthDestination(null);
     setPage(nextPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -54,13 +57,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-cream text-cocoa">
-      <Header user={user} onNavigate={navigate} onSignOut={signOut} />
-      {page === 'auth' && (
+      {page !== 'admin-auth' && <Header user={user} onNavigate={navigate} onSignOut={signOut} adminMode={user?.role === 'admin'} />}
+      {(page === 'auth' || page === 'admin-auth') && (
         <AuthPanel
+          key={page}
+          variant={page === 'admin-auth' ? 'admin' : 'participant'}
           onBack={() => { setAuthDestination(null); navigate(selectedClassId ? 'class' : 'home'); }}
           onSuccess={(nextUser) => {
             setUser(nextUser);
-            setPage(authDestination || (nextUser.role === 'admin' ? 'admin' : selectedClassId ? 'class' : 'home'));
+            setPage(nextUser.role === 'admin' ? 'admin' : authDestination || (selectedClassId ? 'class' : 'home'));
             setAuthDestination(null);
           }}
         />
@@ -78,7 +83,7 @@ export default function App() {
       {page === 'profile' && user && <ProfilePanel user={user} onUpdated={setUser} onBack={() => navigate(user.role === 'admin' ? 'admin' : 'home')} />}
       {page === 'admin' && user?.role === 'admin' && <AdminDashboard key={user.user_id} />}
       {(page === 'home' || page === 'catalog') && <CatalogPage page={page} onNavigate={navigate} onSelectClass={selectClass} />}
-      <Footer />
+      {user?.role !== 'admin' && page !== 'admin-auth' && <Footer />}
     </div>
   );
 }

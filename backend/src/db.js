@@ -11,7 +11,7 @@ export async function checkDatabase() {
       "SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('users', 'classes', 'instructors', 'studios', 'schedules', 'registrations', 'payments', 'app_settings')"
     );
     if (tables[0].count !== 8) {
-      throw new Error('Database schema incomplete. Import the supplied SQL and apply migrations 001_app_extensions.sql and 002_payment_settings.sql.');
+      throw new Error('Database schema incomplete. Import the supplied SQL and apply migrations 001_app_extensions.sql through 004_default_class_terms.sql.');
     }
   } finally {
     connection.release();

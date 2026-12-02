@@ -22,14 +22,16 @@ Aplikasi kursus baking dengan React/Tailwind, API Express.js, dan MySQL. Fronten
 ## Persiapan database
 
 1. Import file SQL yang diberikan ke MySQL bila database belum diisi. Jika database tersebut sudah ada dan berisi data, jangan import ulang karena file sumber membuat tabel dan memasukkan data awal.
-2. Database Laragon yang digunakan untuk proyek ini **sudah menjalankan migrasi `001_app_extensions.sql` dan `002_payment_settings.sql`**. Untuk database baru yang baru saja diisi dengan SQL sumber, jalankan kedua migrasi tepat satu kali secara berurutan:
+2. Database Laragon yang digunakan untuk proyek ini **sudah menjalankan migrasi `001_app_extensions.sql` sampai `006_reminder_skipped_status.sql`**. Untuk menghapus sisa tabel dan kolom fitur pengingat WhatsApp dari database tersebut, jalankan migrasi `007_remove_booking_reminders.sql` satu kali. Migrasi `005` dan `006` hanya dipertahankan sebagai riwayat; jangan jalankan pada instalasi baru. Untuk database baru yang baru diisi SQL sumber, jalankan migrasi `001` sampai `004` saja:
 
    ```powershell
    Get-Content -Raw .\database\migrations\001_app_extensions.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
    Get-Content -Raw .\database\migrations\002_payment_settings.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
+   Get-Content -Raw .\database\migrations\003_fixed_class_schedules.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
+   Get-Content -Raw .\database\migrations\004_default_class_terms.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
    ```
 
-   Jangan jalankan ulang migrasi pada database Laragon yang sudah memakainya. Jika MySQL tidak memakai akun `root`, sesuaikan opsi `-u`. Migrasi menambah kolom akun, syarat kelas, kuota, status pemesanan, bukti pembayaran, dan pengaturan rekening sambil mempertahankan data yang sudah ada. Migrasi tidak untuk dijalankan berulang.
+   Jangan jalankan ulang migrasi `001`, `002`, atau `007` pada database Laragon yang sudah memakainya. Migrasi `003` dan `004` aman dijalankan ulang. Jika MySQL tidak memakai akun `root`, sesuaikan opsi `-u`.
 
    Untuk import baru di Laragon (jika diperlukan), jalankan dari Command Prompt:
 
@@ -37,7 +39,7 @@ Aplikasi kursus baking dengan React/Tailwind, API Express.js, dan MySQL. Fronten
    "C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe" -u root -p baking_classdwys < "C:\Users\LENOVO\Downloads\baking_classdwys.sql"
    ```
 
-3. Isi syarat & ketentuan pada setiap kelas dari dashboard admin sebelum membuka jadwal untuk pemesanan. Kelas tanpa syarat tidak dapat dipesan.
+3. Tinjau atau sesuaikan syarat kelas dari dashboard admin. Untuk pemasangan baru, admin perlu mengisi rekening tujuan melalui tab **Rekening transfer** dan memastikan nama resmi rekening sesuai dengan data bank.
 
 ## Menjalankan backend
 

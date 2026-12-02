@@ -5,6 +5,7 @@ import { authenticate } from '../middleware/auth.js';
 import { proofUpload } from '../middleware/upload.js';
 import { asyncRoute, HttpError } from '../utils/errors.js';
 import { isTermsAccepted } from '../utils/booking-rules.js';
+import { getPaymentSettings } from '../services/payment-settings.js';
 
 const router = Router();
 router.use(authenticate);
@@ -44,6 +45,10 @@ router.post('/', asyncRoute(async (req, res) => {
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
+    const paymentSettings = await getPaymentSettings(connection);
+    if (!paymentSettings.configured) {
+      throw new HttpError(503, 'Admin belum menyiapkan rekening pembayaran. Silakan coba kembali nanti.');
+    }
     const [scheduleRows] = await connection.execute(
       `SELECT s.schedule_id, s.class_id, s.slot_remaining, s.slot_capacity,
               s.schedule_date, s.session_time, c.class_name, c.category, c.price,
@@ -87,9 +92,9 @@ router.post('/', asyncRoute(async (req, res) => {
     const [result] = await connection.execute(
       `INSERT INTO registrations
          (user_id, schedule_id, payment_status, booking_status, total_amount,
-          terms_snapshot, terms_agreed_at, expires_at, class_name_snapshot,
-          class_category_snapshot, schedule_date_snapshot, session_time_snapshot,
-          studio_name_snapshot, studio_address_snapshot, instructor_name_snapshot)
+          terms_snapshot, terms_agreed_at, expires_at, class_name_snapshot, class_category_snapshot,
+          schedule_date_snapshot, session_time_snapshot, studio_name_snapshot,
+          studio_address_snapshot, instructor_name_snapshot)
        VALUES (?, ?, 'pending', 'pending_payment', ?, ?, UTC_TIMESTAMP(),
                DATE_ADD(UTC_TIMESTAMP(), INTERVAL 12 HOUR), ?, ?, ?, ?, ?, ?, ?)`,
       [
