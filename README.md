@@ -12,6 +12,7 @@ Aplikasi kursus baking dengan React/Tailwind, API Express.js, dan MySQL. Fronten
 - Slot ditahan 12 jam sejak konfirmasi. Jika bukti belum masuk, pesanan kedaluwarsa dan kuota dilepas. Bukti yang sudah diunggah menunggu verifikasi admin tanpa melepas slot.
 - Admin mengelola kelas/syarat, instruktur, studio, jadwal/kuota, dan verifikasi transfer. Setelah pembayaran disetujui, peserta melihat status terkonfirmasi beserta tanggal dan jam mulai.
 - Bukti pembayaran dibatasi ke gambar JPG, PNG, atau WebP maksimal 5 MB dan hanya dapat diakses melalui endpoint admin terautentikasi.
+- Kartu kelas, detail kelas, dan hero menggunakan foto dessert lokal agar tetap tampil tanpa bergantung pada URL eksternal.
 
 ## Persyaratan
 
@@ -22,13 +23,14 @@ Aplikasi kursus baking dengan React/Tailwind, API Express.js, dan MySQL. Fronten
 ## Persiapan database
 
 1. Import file SQL yang diberikan ke MySQL bila database belum diisi. Jika database tersebut sudah ada dan berisi data, jangan import ulang karena file sumber membuat tabel dan memasukkan data awal.
-2. Database Laragon yang digunakan untuk proyek ini **sudah menjalankan migrasi `001_app_extensions.sql` sampai `006_reminder_skipped_status.sql`**. Untuk menghapus sisa tabel dan kolom fitur pengingat WhatsApp dari database tersebut, jalankan migrasi `007_remove_booking_reminders.sql` satu kali. Migrasi `005` dan `006` hanya dipertahankan sebagai riwayat; jangan jalankan pada instalasi baru. Untuk database baru yang baru diisi SQL sumber, jalankan migrasi `001` sampai `004` saja:
+2. Database Laragon yang digunakan untuk proyek ini sudah menjalankan migrasi `001` sampai `008` (`005`–`007` merupakan migrasi lama terkait pengingat WhatsApp dan pembersihannya). Untuk database baru yang baru diisi SQL sumber, jalankan migrasi `001` sampai `004`, lalu `008_class_photos.sql`; migrasi `005`–`007` tidak diperlukan:
 
    ```powershell
    Get-Content -Raw .\database\migrations\001_app_extensions.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
    Get-Content -Raw .\database\migrations\002_payment_settings.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
    Get-Content -Raw .\database\migrations\003_fixed_class_schedules.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
    Get-Content -Raw .\database\migrations\004_default_class_terms.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
+   Get-Content -Raw .\database\migrations\008_class_photos.sql | & 'C:\laragon\bin\mysql\mysql-8.4.3-winx64\bin\mysql.exe' -u root -p
    ```
 
    Jangan jalankan ulang migrasi `001`, `002`, atau `007` pada database Laragon yang sudah memakainya. Migrasi `003` dan `004` aman dijalankan ulang. Jika MySQL tidak memakai akun `root`, sesuaikan opsi `-u`.
@@ -57,6 +59,8 @@ Edit `backend\.env`:
 - Atur `ADMIN_EMAIL`, `ADMIN_PHONE`, dan `ADMIN_PASSWORD` (sekurangnya 12 karakter). Akun admin akan dibuat saat API pertama kali hidup; admin SQL bawaan yang tidak memiliki password tetap dipertahankan.
 - Informasi rekening transfer dapat diisi melalui tab **Rekening transfer** di dashboard admin setelah masuk.
 - Buat syarat & ketentuan kelas dan jadwal dari dashboard admin sebelum peserta dapat memesan.
+
+Foto kelas diambil dari [Unsplash](https://unsplash.com/license): [wedding cake](https://images.unsplash.com/photo-1535141192574-5d4897c12636), [croissant](https://images.unsplash.com/photo-1555507036-ab1f4038808a), dan [cupcakes](https://images.unsplash.com/photo-1486427944299-d1955d23e34d).
 
 Lalu jalankan:
 

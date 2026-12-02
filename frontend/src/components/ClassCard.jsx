@@ -1,18 +1,16 @@
 import { ArrowUpRight, Clock3, MapPin, Sparkles } from 'lucide-react';
 import { money, dateLabel } from '../api.js';
+import ClassPhoto from './ClassPhoto.jsx';
 
-const accents = ['from-rose-100 to-orange-50', 'from-orange-100 to-amber-50', 'from-purple-100 to-rose-50'];
-const illustrations = ['🧁', '🥐', '🎂', '🍰'];
-
-export default function ClassCard({ course, index, onSelect }) {
+export default function ClassCard({ course, onSelect }) {
   return (
     <article className="group overflow-hidden rounded-[1.65rem] border border-cocoa/10 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <div className={`relative flex h-52 items-center justify-center overflow-hidden bg-gradient-to-br ${accents[index % accents.length]}`}>
-        {course.image_url ? (
-          <img src={course.image_url} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-        ) : (
-          <span className="dessert-illustration" aria-hidden="true">{illustrations[index % illustrations.length]}</span>
-        )}
+      <div className="relative h-52 overflow-hidden bg-blush">
+        <ClassPhoto
+          course={course}
+          alt={`${course.class_name} - foto kelas`}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
         <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-xs font-bold tracking-wide text-rose shadow-sm">
           {course.category}
         </span>

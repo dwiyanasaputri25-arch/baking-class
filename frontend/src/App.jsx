@@ -151,8 +151,8 @@ function CatalogPage({ page, onNavigate, onSelectClass }) {
               <div className="absolute h-[285px] w-[285px] rounded-full bg-blush sm:h-[380px] sm:w-[380px]" />
               <div className="absolute right-8 top-8 h-20 w-20 rounded-full bg-orange-100" />
               <div className="absolute bottom-8 left-5 h-12 w-12 rounded-full bg-amber-100" />
-              <div className="dessert-scene relative flex h-[245px] w-[245px] items-center justify-center rounded-full border-[14px] border-white bg-gradient-to-br from-rose-100 via-orange-50 to-amber-100 shadow-card sm:h-[330px] sm:w-[330px]">
-                <span className="select-none text-[118px] drop-shadow-sm sm:text-[160px]" aria-label="Cupcake">🧁</span>
+              <div className="dessert-scene relative h-[245px] w-[245px] rounded-full border-[14px] border-white bg-blush shadow-card sm:h-[330px] sm:w-[330px]">
+                <img src="/images/cupcakes.jpg" alt="Cupcake dengan buttercream" className="h-full w-full rounded-full object-cover" />
                 <span className="absolute left-6 top-8 text-3xl text-caramel">✦</span>
                 <span className="absolute bottom-8 right-7 text-2xl text-rose">✧</span>
               </div>
@@ -191,7 +191,7 @@ function CatalogPage({ page, onNavigate, onSelectClass }) {
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-[430px] animate-pulse rounded-[1.65rem] bg-white/70" />)}</div>
         ) : filtered.length ? (
           <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {(isCatalog ? filtered : filtered.slice(0, 3)).map((item, index) => <ClassCard key={item.class_id} course={item} index={index} onSelect={onSelectClass} />)}
+            {(isCatalog ? filtered : filtered.slice(0, 3)).map((item) => <ClassCard key={item.class_id} course={item} onSelect={onSelectClass} />)}
           </div>
         ) : (
           <div className="mt-8 rounded-[1.5rem] bg-white p-10 text-center shadow-card">

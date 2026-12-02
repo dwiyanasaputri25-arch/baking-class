@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, CalendarDays, Check, Clock3, MapPin, ShieldCheck, UserRound } from 'lucide-react';
 import { api, dateLabel, money, timeLabel } from '../api.js';
+import ClassPhoto from './ClassPhoto.jsx';
 
 export default function CourseDetail({ classId, user, onRequireAuth, onBack }) {
   const [course, setCourse] = useState(null);
@@ -98,8 +99,12 @@ export default function CourseDetail({ classId, user, onRequireAuth, onBack }) {
       </button>
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <section>
-          <div className="relative flex min-h-64 items-center justify-center overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-orange-50 to-amber-100 sm:min-h-80">
-            {course.image_url ? <img src={course.image_url} alt={course.class_name} className="absolute inset-0 h-full w-full object-cover" /> : <span className="text-8xl" aria-hidden="true">🧁</span>}
+          <div className="relative min-h-64 overflow-hidden rounded-[2rem] bg-blush sm:min-h-80">
+            <ClassPhoto
+              course={course}
+              alt={`${course.class_name} - foto kelas`}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
             <span className="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-2 text-sm font-extrabold text-rose">{course.category}</span>
           </div>
           <div className="mt-7 flex flex-wrap items-start justify-between gap-4">
